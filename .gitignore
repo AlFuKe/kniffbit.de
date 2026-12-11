@@ -1,0 +1,15 @@
+# Zugangsdaten – niemals ins Repo
+private/config.php
+private/var/
+
+# Lokales
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+__pycache__/
+
+
+# Claude Code: persönliche Einstellungen
+.claude/settings.local.json

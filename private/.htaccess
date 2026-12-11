@@ -1,0 +1,2 @@
+# Sicherheitsnetz: Dieser Ordner liegt außerhalb des Web-Roots und darf nie per HTTP erreichbar sein.
+Require all denied

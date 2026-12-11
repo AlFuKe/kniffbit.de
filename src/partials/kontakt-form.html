@@ -1,0 +1,48 @@
+<form class="form" action="kontakt.php" method="post" accept-charset="UTF-8" data-contact-form>
+  <input type="hidden" name="ts" value="">
+  <div class="hp" aria-hidden="true">
+    <label for="website">Website (bitte leer lassen)</label>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+  </div>
+  <div class="field">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required maxlength="120" autocomplete="name">
+  </div>
+  <div class="form-row">
+    <div class="field">
+      <label for="telefon">Telefon</label>
+      <input type="tel" id="telefon" name="telefon" maxlength="50" autocomplete="tel" aria-describedby="hinweis-erreichbar">
+    </div>
+    <div class="field">
+      <label for="email">E-Mail</label>
+      <input type="email" id="email" name="email" maxlength="200" autocomplete="email" aria-describedby="hinweis-erreichbar">
+    </div>
+  </div>
+  <p class="form-hint" id="hinweis-erreichbar">Telefon oder E-Mail genügt, damit ich mich bei Ihnen melden kann.</p>
+  <div class="form-row">
+    <div class="field">
+      <label for="thema">Worum geht es?</label>
+      <select id="thema" name="thema">
+        <option value="allgemein">Etwas anderes</option>
+        <option value="montage">Möbel aufbauen, Montage</option>
+        <option value="reparatur">Kleinreparatur</option>
+        <option value="technik">Technik einrichten (WLAN, Drucker, TV)</option>
+        <option value="pc-handy">PC- oder Handyhilfe</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="ort">Ort <span class="opt">(optional)</span></label>
+      <input type="text" id="ort" name="ort" maxlength="80" autocomplete="address-level2">
+    </div>
+  </div>
+  <div class="field">
+    <label for="nachricht">Was ist zu tun?</label>
+    <textarea id="nachricht" name="nachricht" required maxlength="5000" rows="5" aria-describedby="hinweis-nachricht"></textarea>
+    <p class="form-hint" id="hinweis-nachricht">Kurz beschreiben genügt, zum Beispiel: „Kleiderschrank aufbauen, 2 m hoch, gern ab 18 Uhr“.</p>
+  </div>
+  <label class="check">
+    <input type="checkbox" name="datenschutz" value="1" required>
+    <span>Ich habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> zur Kenntnis genommen.</span>
+  </label>
+  <button class="btn btn-primary" type="submit">Anfrage senden</button>
+</form>

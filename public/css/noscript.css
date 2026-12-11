@@ -1,0 +1,5 @@
+/* Ohne JavaScript: Mobilmenü dauerhaft ausgeklappt, Toggle-Button ausblenden. */
+@media (max-width: 899px) {
+  .nav-toggle { display: none !important; }
+  .main-nav { display: block !important; }
+}
