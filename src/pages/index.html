@@ -3,7 +3,9 @@ description: WLAN, PC, Handy, Drucker, Fernseher und Smart Home: Ich löse Techn
 body: home
 ---
 <section class="hero">
-  <div class="container hero-inner">
+  <!-- include: hero-bits -->
+  <div class="container hero-grid">
+  <div class="hero-inner">
     <p class="eyebrow">{{area}} · für Privat und kleine Betriebe</p>
     <h1>Technik-Hilfe vor Ort in Kempten</h1>
     <p class="lead">Das WLAN bricht ab, der Drucker streikt, der Rechner ist langsam oder das neue Handy muss eingerichtet werden? Ich komme vorbei, finde die Ursache und löse das Problem. Und erkläre so, dass Sie es danach verstehen.</p>
@@ -20,10 +22,20 @@ body: home
       <li>Preis vorher klar besprochen</li>
     </ul>
   </div>
+  <div class="terminal" aria-hidden="true">
+    <div class="terminal-bar"><i></i><i></i><i></i><span>kniffbit · beispiel-fälle</span></div>
+    <div class="terminal-body">
+      <p><span class="t-prompt">problem&gt;</span> <span data-t-problem>Drucker druckt seit dem neuen Router nicht</span><span class="t-caret"></span></p>
+      <p class="t-check" data-t-check>· ursache gefunden</p>
+      <p class="t-ok" data-t-ok>✓ Drucker wieder im WLAN, feste Adresse vergeben</p>
+    </div>
+  </div>
+  </div>
 </section>
 
 <section class="section" id="leistungen" aria-labelledby="leistungen-titel">
   <div class="container">
+    <p class="kicker">01 · Leistungen</p>
     <h2 id="leistungen-titel">Wobei ich helfe</h2>
     <p class="section-lead">Technikprobleme, für die man keinen großen IT-Dienstleister braucht, die man aber auch nicht selbst lösen will oder kann.</p>
     <ul class="cards">
@@ -82,6 +94,7 @@ body: home
 
 <section class="section section-tint" id="beispiele" aria-labelledby="beispiele-titel">
   <div class="container">
+    <p class="kicker">02 · Aus dem Alltag</p>
     <h2 id="beispiele-titel">Typische Anfragen</h2>
     <p class="section-lead">So etwas ist meist in ein bis zwei Stunden erledigt:</p>
     <ul class="examples">
@@ -100,6 +113,7 @@ body: home
 <section class="section challenge-teaser" aria-labelledby="challenge-titel">
   <div class="container challenge-inner">
     <div>
+      <p class="kicker kicker-dark">Challenge</p>
       <h2 id="challenge-titel">Sie haben eine Challenge? Ich liebe Challenges.</h2>
       <p>Ein Problem, an dem schon andere gescheitert sind, oder eine Idee, bei der Sie nicht wissen, ob das überhaupt geht? Schreiben Sie mir, und wir schauen zusammen, wie wir das lösen.</p>
     </div>
@@ -109,6 +123,7 @@ body: home
 
 <section class="section" id="ablauf" aria-labelledby="ablauf-titel">
   <div class="container">
+    <p class="kicker">03 · Ablauf</p>
     <h2 id="ablauf-titel">So läuft es ab</h2>
     <ol class="steps">
       <li>
@@ -133,6 +148,7 @@ body: home
 
 <section class="section section-tint" id="preise" aria-labelledby="preise-titel">
   <div class="container">
+    <p class="kicker">04 · Preise</p>
     <h2 id="preise-titel">Preise</h2>
     <p class="section-lead">Klar und vorher besprochen. Keine versteckten Kosten.</p>
     <div class="price-table-wrap">

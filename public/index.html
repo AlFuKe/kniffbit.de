@@ -23,9 +23,9 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/open-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=b9d81294">
+<link rel="stylesheet" href="css/style.css?v=315b8459">
 <noscript><link rel="stylesheet" href="css/noscript.css?v=61d0d1ec"></noscript>
-<script src="js/main.js?v=7bc18c37" defer></script>
+<script src="js/main.js?v=60e992d9" defer></script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://test.fusz-consulting.de/kniffbit/#betrieb","name":"Kniffbit","description":"WLAN, PC, Handy, Drucker, Fernseher und Smart Home: Ich löse Technikprobleme vor Ort in Kempten und Umgebung, für Privatleute und kleine Betriebe. Flexibel, auch abends und am Wochenende.","url":"https://test.fusz-consulting.de/kniffbit/","image":"https://test.fusz-consulting.de/kniffbit/img/og-bild.jpg","telephone":"+490000000000","email":"kontakt@example.com","address":{"@type":"PostalAddress","addressLocality":"Kempten (Allgäu)","addressRegion":"Bayern","addressCountry":"DE"},"areaServed":[{"@type":"GeoCircle","geoMidpoint":{"@type":"GeoCoordinates","latitude":47.7267,"longitude":10.3139},"geoRadius":15000},{"@type":"City","name":"Kempten (Allgäu)"},{"@type":"City","name":"Waltenhofen"},{"@type":"City","name":"Sulzberg"},{"@type":"City","name":"Durach"},{"@type":"City","name":"Wiggensbach"},{"@type":"City","name":"Buchenberg"},{"@type":"City","name":"Altusried"},{"@type":"City","name":"Dietmannsried"},{"@type":"City","name":"Lauben"},{"@type":"City","name":"Betzigau"},{"@type":"City","name":"Haldenwang"}],"knowsAbout":["WLAN","Heimnetzwerk","Mesh-WLAN","PC-Hilfe","Laptop einrichten","Datensicherung","Smartphone einrichten","Tablet","Drucker einrichten","Fernseher einrichten","Streaming","Smart Home","IT-Service für kleine Betriebe","Abfluss reinigen","Siphon tauschen","TV-Wandmontage"]}</script>
 </head>
@@ -59,7 +59,10 @@
 
 <main id="inhalt">
 <section class="hero">
-  <div class="container hero-inner">
+  <div class="hero-bg" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+  <div class="container hero-grid">
+  <div class="hero-inner">
     <p class="eyebrow">Kempten und Umgebung · für Privat und kleine Betriebe</p>
     <h1>Technik-Hilfe vor Ort in Kempten</h1>
     <p class="lead">Das WLAN bricht ab, der Drucker streikt, der Rechner ist langsam oder das neue Handy muss eingerichtet werden? Ich komme vorbei, finde die Ursache und löse das Problem. Und erkläre so, dass Sie es danach verstehen.</p>
@@ -76,10 +79,20 @@
       <li>Preis vorher klar besprochen</li>
     </ul>
   </div>
+  <div class="terminal" aria-hidden="true">
+    <div class="terminal-bar"><i></i><i></i><i></i><span>kniffbit · beispiel-fälle</span></div>
+    <div class="terminal-body">
+      <p><span class="t-prompt">problem&gt;</span> <span data-t-problem>Drucker druckt seit dem neuen Router nicht</span><span class="t-caret"></span></p>
+      <p class="t-check" data-t-check>· ursache gefunden</p>
+      <p class="t-ok" data-t-ok>✓ Drucker wieder im WLAN, feste Adresse vergeben</p>
+    </div>
+  </div>
+  </div>
 </section>
 
 <section class="section" id="leistungen" aria-labelledby="leistungen-titel">
   <div class="container">
+    <p class="kicker">01 · Leistungen</p>
     <h2 id="leistungen-titel">Wobei ich helfe</h2>
     <p class="section-lead">Technikprobleme, für die man keinen großen IT-Dienstleister braucht, die man aber auch nicht selbst lösen will oder kann.</p>
     <ul class="cards">
@@ -138,6 +151,7 @@
 
 <section class="section section-tint" id="beispiele" aria-labelledby="beispiele-titel">
   <div class="container">
+    <p class="kicker">02 · Aus dem Alltag</p>
     <h2 id="beispiele-titel">Typische Anfragen</h2>
     <p class="section-lead">So etwas ist meist in ein bis zwei Stunden erledigt:</p>
     <ul class="examples">
@@ -156,6 +170,7 @@
 <section class="section challenge-teaser" aria-labelledby="challenge-titel">
   <div class="container challenge-inner">
     <div>
+      <p class="kicker kicker-dark">Challenge</p>
       <h2 id="challenge-titel">Sie haben eine Challenge? Ich liebe Challenges.</h2>
       <p>Ein Problem, an dem schon andere gescheitert sind, oder eine Idee, bei der Sie nicht wissen, ob das überhaupt geht? Schreiben Sie mir, und wir schauen zusammen, wie wir das lösen.</p>
     </div>
@@ -165,6 +180,7 @@
 
 <section class="section" id="ablauf" aria-labelledby="ablauf-titel">
   <div class="container">
+    <p class="kicker">03 · Ablauf</p>
     <h2 id="ablauf-titel">So läuft es ab</h2>
     <ol class="steps">
       <li>
@@ -189,6 +205,7 @@
 
 <section class="section section-tint" id="preise" aria-labelledby="preise-titel">
   <div class="container">
+    <p class="kicker">04 · Preise</p>
     <h2 id="preise-titel">Preise</h2>
     <p class="section-lead">Klar und vorher besprochen. Keine versteckten Kosten.</p>
     <div class="price-table-wrap">
@@ -210,6 +227,7 @@
 <section class="section section-tint" id="kontakt" aria-labelledby="kontakt-titel">
   <div class="container contact-grid">
     <div>
+      <p class="kicker">Kontakt</p>
       <h2 id="kontakt-titel">So erreichen Sie mich</h2>
       <p>Am schnellsten geht es per Telefon. Wenn ich gerade bei jemandem bin, rufe ich zurück. Oder Sie schreiben mir kurz, was nicht funktioniert.</p>
       <ul class="contact-list">
