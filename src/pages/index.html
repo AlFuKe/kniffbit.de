@@ -22,13 +22,18 @@ body: home
       <li>Preis vorher klar besprochen</li>
     </ul>
   </div>
-  <div class="terminal" aria-hidden="true">
-    <div class="terminal-bar"><i></i><i></i><i></i><span>kniffbit · beispiel-fälle</span></div>
-    <div class="terminal-body">
-      <p><span class="t-prompt">problem&gt;</span> <span data-t-problem>Drucker druckt seit dem neuen Router nicht</span><span class="t-caret"></span></p>
-      <p class="t-check" data-t-check>· ursache gefunden</p>
-      <p class="t-ok" data-t-ok>✓ Drucker wieder im WLAN, feste Adresse vergeben</p>
+  <div class="helpcard" role="group" aria-label="Beispiele, wie ich helfen kann">
+    <div class="helpcard-bar">
+      <span class="helpcard-title">So kann ich helfen</span>
+      <button class="helpcard-pause js-only" type="button" aria-pressed="false">Anhalten</button>
     </div>
+    <div class="helpcard-body" data-hc-body>
+      <p class="hc-label">Ihr Problem:</p>
+      <p class="hc-problem" data-hc-problem>Der Drucker druckt nicht mehr, seit es einen neuen Router gibt.</p>
+      <p class="hc-label hc-label-ok">Gelöst:</p>
+      <p class="hc-solution" data-hc-solution>Drucker wieder mit dem WLAN verbunden und fest eingerichtet.</p>
+    </div>
+    <div class="helpcard-dots js-only" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
   </div>
 </section>

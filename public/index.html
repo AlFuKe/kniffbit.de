@@ -23,9 +23,9 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/open-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=315b8459">
-<noscript><link rel="stylesheet" href="css/noscript.css?v=61d0d1ec"></noscript>
-<script src="js/main.js?v=60e992d9" defer></script>
+<link rel="stylesheet" href="css/style.css?v=5dc9e257">
+<noscript><link rel="stylesheet" href="css/noscript.css?v=06ad8945"></noscript>
+<script src="js/main.js?v=e2da4f4a" defer></script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://test.fusz-consulting.de/kniffbit/#betrieb","name":"Kniffbit","description":"WLAN, PC, Handy, Drucker, Fernseher und Smart Home: Ich löse Technikprobleme vor Ort in Kempten und Umgebung, für Privatleute und kleine Betriebe. Flexibel, auch abends und am Wochenende.","url":"https://test.fusz-consulting.de/kniffbit/","image":"https://test.fusz-consulting.de/kniffbit/img/og-bild.jpg","telephone":"+490000000000","email":"kontakt@example.com","address":{"@type":"PostalAddress","addressLocality":"Kempten (Allgäu)","addressRegion":"Bayern","addressCountry":"DE"},"areaServed":[{"@type":"GeoCircle","geoMidpoint":{"@type":"GeoCoordinates","latitude":47.7267,"longitude":10.3139},"geoRadius":15000},{"@type":"City","name":"Kempten (Allgäu)"},{"@type":"City","name":"Waltenhofen"},{"@type":"City","name":"Sulzberg"},{"@type":"City","name":"Durach"},{"@type":"City","name":"Wiggensbach"},{"@type":"City","name":"Buchenberg"},{"@type":"City","name":"Altusried"},{"@type":"City","name":"Dietmannsried"},{"@type":"City","name":"Lauben"},{"@type":"City","name":"Betzigau"},{"@type":"City","name":"Haldenwang"}],"knowsAbout":["WLAN","Heimnetzwerk","Mesh-WLAN","PC-Hilfe","Laptop einrichten","Datensicherung","Smartphone einrichten","Tablet","Drucker einrichten","Fernseher einrichten","Streaming","Smart Home","IT-Service für kleine Betriebe","Abfluss reinigen","Siphon tauschen","TV-Wandmontage"]}</script>
 </head>
@@ -79,13 +79,18 @@
       <li>Preis vorher klar besprochen</li>
     </ul>
   </div>
-  <div class="terminal" aria-hidden="true">
-    <div class="terminal-bar"><i></i><i></i><i></i><span>kniffbit · beispiel-fälle</span></div>
-    <div class="terminal-body">
-      <p><span class="t-prompt">problem&gt;</span> <span data-t-problem>Drucker druckt seit dem neuen Router nicht</span><span class="t-caret"></span></p>
-      <p class="t-check" data-t-check>· ursache gefunden</p>
-      <p class="t-ok" data-t-ok>✓ Drucker wieder im WLAN, feste Adresse vergeben</p>
+  <div class="helpcard" role="group" aria-label="Beispiele, wie ich helfen kann">
+    <div class="helpcard-bar">
+      <span class="helpcard-title">So kann ich helfen</span>
+      <button class="helpcard-pause js-only" type="button" aria-pressed="false">Anhalten</button>
     </div>
+    <div class="helpcard-body" data-hc-body>
+      <p class="hc-label">Ihr Problem:</p>
+      <p class="hc-problem" data-hc-problem>Der Drucker druckt nicht mehr, seit es einen neuen Router gibt.</p>
+      <p class="hc-label hc-label-ok">Gelöst:</p>
+      <p class="hc-solution" data-hc-solution>Drucker wieder mit dem WLAN verbunden und fest eingerichtet.</p>
+    </div>
+    <div class="helpcard-dots js-only" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
   </div>
 </section>

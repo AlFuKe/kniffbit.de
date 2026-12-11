@@ -202,27 +202,24 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .25em; border
   100% { transform: translateY(-560px) rotate(180deg); opacity: 0; }
 }
 
-/* Terminal mit Beispiel-Fällen */
-.terminal { background: #0b2a30; border: 1px solid rgba(255, 255, 255, .12); border-radius: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); overflow: hidden; max-width: 34rem; }
-.terminal-bar { display: flex; align-items: center; gap: .4rem; padding: .7rem 1rem; background: rgba(255, 255, 255, .06); border-bottom: 1px solid rgba(255, 255, 255, .08); }
-.terminal-bar i { width: 11px; height: 11px; border-radius: 50%; background: #e86a5a; }
-.terminal-bar i:nth-child(2) { background: var(--btn); }
-.terminal-bar i:nth-child(3) { background: #3cc4b4; }
-.terminal-bar span { margin-left: .6rem; font: 600 .8rem/1 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; color: var(--light); }
-.terminal-body { padding: 1.1rem 1.2rem 1.3rem; min-height: 9.5rem; font: .98rem/1.55 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
-.terminal-body p { margin: 0 0 .45rem; }
-.t-prompt { color: var(--btn); font-weight: 700; }
-.t-check { color: var(--light); }
-.t-ok { color: #7fe0d4; font-weight: 700; }
-.t-caret { display: inline-block; width: .55em; height: 1.1em; margin-left: 2px; vertical-align: text-bottom; background: var(--btn); }
-.terminal.is-typing .t-check, .terminal.is-typing .t-ok { visibility: hidden; }
-.terminal.is-checking .t-ok { visibility: hidden; }
-@media (prefers-reduced-motion: no-preference) {
-  .t-caret { animation: caret 1s steps(1) infinite; }
-  .terminal.is-solved .t-ok { animation: pop .35s ease-out; }
-}
-@keyframes caret { 50% { opacity: 0; } }
-@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* Karte „So kann ich helfen“ im Kopfbereich: wechselnde Beispiele, ruhig und gut lesbar */
+.helpcard { background: #1d5560; border: 1px solid rgba(255, 255, 255, .14); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .3); max-width: 34rem; overflow: hidden; }
+.helpcard-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 1.25rem; background: rgba(0, 0, 0, .14); }
+.helpcard-title { font-weight: 700; color: #fff; }
+.helpcard-title::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: .55rem; border-radius: 2px; background: var(--btn); }
+.helpcard-pause { min-height: 40px; padding: .35rem .9rem; font: inherit; font-size: .92rem; font-weight: 600; color: #fff; background: transparent; border: 1.5px solid rgba(255, 255, 255, .4); border-radius: 999px; cursor: pointer; }
+.helpcard-pause:hover { border-color: #fff; }
+.helpcard-body { padding: 1.25rem 1.25rem .75rem; min-height: 13.5rem; transition: opacity .4s; }
+.helpcard-body.is-fading { opacity: 0; }
+.hc-label { margin: 0 0 .2rem; font-size: .85rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--btn); }
+.hc-label-ok { color: #7fe0d4; margin-top: 1rem; }
+.hc-problem { margin: 0; font-size: 1.2rem; font-weight: 600; line-height: 1.45; color: #fff; }
+.hc-solution { margin: 0; font-size: 1.1rem; line-height: 1.45; color: #e9f2f2; }
+.hc-label-ok, .hc-solution { transition: opacity .5s; }
+.helpcard.is-asking .hc-label-ok, .helpcard.is-asking .hc-solution { opacity: 0; }
+.helpcard-dots { display: flex; gap: .4rem; padding: 0 1.25rem 1.1rem; }
+.helpcard-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .28); transition: background-color .3s, width .3s; }
+.helpcard-dots i.is-on { width: 22px; border-radius: 4px; background: var(--btn); }
 
 .hero-sub { padding: 2.5rem 0 3rem; }
 .hero-sub h1 { max-width: 20ch; font-size: clamp(1.9rem, 5.5vw, 3rem); }

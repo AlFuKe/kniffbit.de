@@ -53,48 +53,62 @@
     });
   }
 
-  // Terminal im Kopfbereich: tippt Beispiel-Fälle und zeigt die Lösung. Pausiert, wenn nicht sichtbar.
-  var term = document.querySelector('.terminal');
-  if (term && !reduced) {
-    var cases = [
-      ['Drucker druckt seit dem neuen Router nicht', 'Drucker wieder im WLAN, feste Adresse vergeben'],
-      ['WLAN im Arbeitszimmer bricht ständig ab', 'Mesh-Punkt im Flur, Funkkanal gewechselt'],
-      ['Neuer Laptop, alle Daten sollen mit', 'Daten, Mails und Programme übertragen'],
-      ['Fernseher findet keine Sender mehr', 'Sendersuchlauf, Liste sortiert, Streaming eingerichtet'],
-      ['Handy voll, die Fotos sollen sicher sein', 'Fotos gesichert, Speicher aufgeräumt'],
-      ['Waschbecken läuft nur noch langsam ab', 'Siphon gereinigt, läuft wieder']
-    ];
-    var pEl = term.querySelector('[data-t-problem]');
-    var cEl = term.querySelector('[data-t-check]');
-    var oEl = term.querySelector('[data-t-ok]');
-    var idx = 0, timer = 0, inView = true, active = true;
-    var update = function () { active = inView && !document.hidden; };
-    var later = function (fn, ms) { clearTimeout(timer); timer = setTimeout(function () { if (active) fn(); else later(fn, 500); }, ms); };
-    var type = function (text, pos) {
-      pEl.textContent = text.slice(0, pos);
-      if (pos < text.length) later(function () { type(text, pos + 1); }, 38 + Math.random() * 40);
-      else later(check, 450);
-    };
-    var check = function () {
-      term.classList.remove('is-typing'); term.classList.add('is-checking');
-      cEl.textContent = '· ursache wird gesucht …';
-      later(function () {
-        cEl.textContent = '· ursache gefunden';
-        oEl.textContent = '✓ ' + cases[idx][1];
-        term.classList.remove('is-checking'); term.classList.add('is-solved');
-        later(next, 3200);
-      }, 1100);
-    };
-    var next = function () {
-      idx = (idx + 1) % cases.length;
-      term.classList.remove('is-solved'); term.classList.add('is-typing');
-      type(cases[idx][0], 0);
-    };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { inView = e[0].isIntersecting; update(); }).observe(term);
+  // Karte „So kann ich helfen“: wechselt ruhig zwischen Beispielen (Problem, dann Lösung).
+  // Hält bei Maus/Fokus an, Knopf „Anhalten“ stoppt dauerhaft (WCAG 2.2.2). Bei „Bewegung reduzieren“: kein Wechsel.
+  var card = document.querySelector('.helpcard');
+  if (card) {
+    var pauseBtn = card.querySelector('.helpcard-pause');
+    if (reduced) {
+      if (pauseBtn) pauseBtn.hidden = true;
+      var dotsEl = card.querySelector('.helpcard-dots');
+      if (dotsEl) dotsEl.hidden = true;
+    } else {
+      var cases = [
+        ['Der Drucker druckt nicht mehr, seit es einen neuen Router gibt.', 'Drucker wieder mit dem WLAN verbunden und fest eingerichtet.'],
+        ['Im Arbeitszimmer bricht das WLAN ständig ab.', 'Zusätzlichen WLAN-Punkt im Flur eingerichtet, jetzt stabil im ganzen Haus.'],
+        ['Ein neuer Laptop ist da, alle Daten sollen mit.', 'Dateien, E-Mails und Programme übertragen, alles wie gewohnt.'],
+        ['Der Fernseher findet keine Sender mehr.', 'Sender neu gesucht, Liste sortiert, Streaming eingerichtet.'],
+        ['Das Handy ist voll und die Fotos sollen sicher sein.', 'Fotos gesichert, Speicher aufgeräumt und erklärt, wie es künftig geht.'],
+        ['Das Waschbecken läuft nur noch langsam ab.', 'Siphon gereinigt, das Wasser läuft wieder.']
+      ];
+      var body = card.querySelector('[data-hc-body]');
+      var probEl = card.querySelector('[data-hc-problem]');
+      var solEl = card.querySelector('[data-hc-solution]');
+      var dots = card.querySelectorAll('.helpcard-dots i');
+      var idx = 0, timer = 0, inView = true, hovered = false, stopped = false;
+      var running = function () { return inView && !hovered && !stopped && !document.hidden; };
+      var wait = function (fn, ms) {
+        clearTimeout(timer);
+        timer = setTimeout(function () { if (running()) fn(); else wait(fn, 400); }, ms);
+      };
+      var show = function () {
+        body.classList.add('is-fading');
+        setTimeout(function () {
+          idx = (idx + 1) % cases.length;
+          probEl.textContent = cases[idx][0];
+          solEl.textContent = cases[idx][1];
+          dots.forEach(function (d, n) { d.classList.toggle('is-on', n === idx); });
+          card.classList.add('is-asking');
+          body.classList.remove('is-fading');
+          wait(function () { card.classList.remove('is-asking'); wait(show, 7000); }, 1800);
+        }, 400);
+      };
+      card.addEventListener('mouseenter', function () { hovered = true; });
+      card.addEventListener('mouseleave', function () { hovered = false; });
+      card.addEventListener('focusin', function () { hovered = true; });
+      card.addEventListener('focusout', function () { hovered = false; });
+      if (pauseBtn) {
+        pauseBtn.addEventListener('click', function () {
+          stopped = !stopped;
+          pauseBtn.setAttribute('aria-pressed', stopped ? 'true' : 'false');
+          pauseBtn.textContent = stopped ? 'Weiter' : 'Anhalten';
+        });
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) { inView = e[0].isIntersecting; }).observe(card);
+      }
+      wait(show, 7000);
     }
-    document.addEventListener('visibilitychange', update);
-    later(next, 2600);
   }
 
   // Kontaktformular: Zeitstempel für den Zeit-Check (Spamschutz) setzen,
