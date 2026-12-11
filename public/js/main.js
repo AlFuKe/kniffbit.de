@@ -22,14 +22,15 @@
   }
 
   // Kontaktformular: Zeitstempel für den Zeit-Check (Spamschutz) setzen,
-  // Thema aus ?thema=... vorauswählen, Telefon oder E-Mail verlangen, Doppel-Absenden verhindern.
+  // Thema aus ?thema=... bzw. data-thema des umgebenden Abschnitts vorauswählen, Telefon oder E-Mail verlangen, Doppel-Absenden verhindern.
   var params = new URLSearchParams(window.location.search);
   document.querySelectorAll('form[data-contact-form]').forEach(function (form) {
     var ts = form.querySelector('input[name="ts"]');
     if (ts) ts.value = String(Math.floor(Date.now() / 1000));
 
     var thema = form.querySelector('select[name="thema"]');
-    var wanted = params.get('thema');
+    var holder = form.closest('[data-thema]');
+    var wanted = params.get('thema') || (holder && holder.getAttribute('data-thema'));
     if (thema && wanted) {
       for (var i = 0; i < thema.options.length; i++) {
         if (thema.options[i].value === wanted) { thema.selectedIndex = i; break; }

@@ -69,6 +69,7 @@ NAV = [
     ("leistungen", "Leistungen", "index.html#leistungen"),
     ("ablauf", "So läuft es ab", "index.html#ablauf"),
     ("preise", "Preise", "index.html#preise"),
+    ("challenge", "Ihre Challenge", "challenge.html"),
 ]
 
 

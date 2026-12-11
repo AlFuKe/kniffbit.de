@@ -19,6 +19,7 @@ const TOPICS = [
     'geraete'   => 'Drucker, Fernseher, Smart Home',
     'betrieb'   => 'Büro oder Betrieb',
     'reparatur' => 'Kleine Reparatur',
+    'challenge' => 'Challenge',
 ];
 
 function redirect_to(string $page): never
