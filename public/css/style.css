@@ -172,6 +172,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .25em; border
 .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; display: flex; flex-direction: column; }
 .card p { color: var(--muted); }
 .card-icon { width: 36px; height: 36px; margin-bottom: .75rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cards-more { margin: 1.5rem 0 0; color: var(--muted); }
 .card-link { margin-top: auto; font-weight: 700; align-self: flex-start; padding: .25rem 0; }
 @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 980px) { .cards { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }

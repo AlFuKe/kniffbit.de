@@ -5,7 +5,7 @@ Nicht Teil der Testseite. Erst wenn alles geklärt ist: `NOINDEX=0` in deploy.sh
 ## Rechtliches und Organisation
 
 - [ ] **Gewerbeanmeldung** (Stadt Kempten), Art der Tätigkeit sauber beschreiben.
-- [ ] **Abgrenzung:** IT-Service/Technik-Hilfe ist zulassungsfrei. Grenze zur Elektroinstallation einhalten (nur steckerfertige Geräte, keine Arbeiten an der Hausinstallation, auch bei Smart Home).
+- [ ] **Abgrenzung:** IT-Service/Technik-Hilfe ist zulassungsfrei. Grenze zur Elektroinstallation einhalten (nur steckerfertige Geräte, keine Arbeiten an der Hausinstallation, auch bei Smart Home). Kleine Reparaturen (Abfluss, Siphon) als einfache Tätigkeiten; Trinkwasserseite (Armaturen, Eckventile) mit der Handwerkskammer klären.
 - [ ] **Betriebs- bzw. IT-Haftpflicht** (Vermögensschäden, z. B. Datenverlust beim Kunden; Sachschäden an Geräten).
 - [ ] **Datenschutz beim Kunden:** Umgang mit Zugriff auf fremde Daten/Geräte; für Betriebe ggf. AV-Vertrag (Art. 28 DSGVO) als Vorlage bereithalten. Fernwartung nur mit DSGVO-tauglichem Werkzeug.
 - [ ] **Nebentätigkeit:** Vereinbarkeit mit Hauptberuf und F.C (Arbeitsvertrag, Wettbewerb, Zeitumfang).

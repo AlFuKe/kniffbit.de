@@ -18,6 +18,7 @@ const TOPICS = [
     'handy'     => 'Handy und Tablet',
     'geraete'   => 'Drucker, Fernseher, Smart Home',
     'betrieb'   => 'Büro oder Betrieb',
+    'reparatur' => 'Kleine Reparatur',
 ];
 
 function redirect_to(string $page): never

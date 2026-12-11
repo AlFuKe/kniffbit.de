@@ -1,6 +1,6 @@
 # Technik-Hilfe Kempten (Arbeitstitel, Favorit: Kniffbit) – Testseite
 
-Statische Website für einen Technik-Service vor Ort in Kempten und Umgebung: Technikprobleme lösen für Privatleute und kleine Betriebe (WLAN/Netzwerk, PC, Handy/Tablet, Drucker, TV, Smart Home, kleine Büros). **Kein Möbelaufbau, keine Handwerksarbeiten, keine Elektroinstallation.** Zeiten flexibel (nicht nur abends), der Name soll das nicht festlegen. Stand: Testseite, Inhalte sind Platzhalter. Hosting: netcup Webhosting (Plesk, Apache, PHP 8.5, SSH chroot). Sprache: Deutsch.
+Statische Website für einen Technik-Service vor Ort in Kempten und Umgebung: Technikprobleme lösen für Privatleute und kleine Betriebe (WLAN/Netzwerk, PC, Handy/Tablet, Drucker, TV, Smart Home, kleine Büros), dazu kleine Reparaturen nebenbei (Abfluss frei machen, Siphon, TV-Wandmontage). **Kein Möbelaufbau, keine Elektro-, Gas-, Heizungs- oder Trinkwasserinstallation.** Zeiten flexibel (nicht nur abends), der Name soll das nicht festlegen. Stand: Testseite, Inhalte sind Platzhalter. Hosting: netcup Webhosting (Plesk, Apache, PHP 8.5, SSH chroot). Sprache: Deutsch.
 
 Technische Vorlage ist die F.C-Website im Nachbarordner `../F.C Website` (build.py, serve.py, deploy.sh, .htaccess, Kontaktformular). Von dort **nichts Inhaltliches** übernehmen (Texte, Leistungen, Farben, Logo, Bilder, Animationen).
 

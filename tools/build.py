@@ -101,7 +101,7 @@ def render_jsonld(out_name: str, meta: dict) -> str:
         ],
         "knowsAbout": ["WLAN", "Heimnetzwerk", "Mesh-WLAN", "PC-Hilfe", "Laptop einrichten", "Datensicherung",
                        "Smartphone einrichten", "Tablet", "Drucker einrichten", "Fernseher einrichten", "Streaming",
-                       "Smart Home", "IT-Service für kleine Betriebe"],
+                       "Smart Home", "IT-Service für kleine Betriebe", "Abfluss reinigen", "Siphon tauschen", "TV-Wandmontage"],
     }
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f'<script type="application/ld+json">{text}</script>'
