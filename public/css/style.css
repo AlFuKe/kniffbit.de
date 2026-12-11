@@ -24,9 +24,13 @@
   --sand: #f4ede2;         /* abgesetzte Abschnitte */
   --line: #e3d9c9;         /* Linien, Rahmen */
   --light: #cfc4b4;        /* Text auf dunklem Grund (Nebentext) */
-  --accent: #b5470c;       /* gebranntes Orange: Hauptbuttons, Links */
-  --accent-dark: #8f380a;
+  --btn: #b5470c;          /* Hauptbuttons, Wortmarke „bit“, Challenge-Block */
+  --btn-dark: #8f380a;     /* Hover */
+  --on-btn: #fff;          /* Text auf --btn */
+  --link: #b5470c;         /* Links und Icons auf hellem Grund (mind. 4,5:1 auf Weiß) */
+  --link-dark: #8f380a;
   --accent-soft: #f0a46b;  /* Akzent auf dunklem Grund */
+  --field: #a89c8c;        /* Rahmen der Formularfelder */
   --todo: #ffe36e;
   --radius: 10px;
   --wrap: 1120px;
@@ -52,9 +56,9 @@ h1 { font-size: clamp(2rem, 6.5vw, 3.4rem); font-weight: 800; letter-spacing: -.
 h2 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); }
 h3 { font-size: 1.15rem; }
 p { margin: 0 0 1em; }
-a { color: var(--accent); text-underline-offset: .15em; }
-a:hover { color: var(--accent-dark); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+a { color: var(--link); text-underline-offset: .15em; }
+a:hover { color: var(--link-dark); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 3px; }
 
 mark.todo { background: var(--todo); color: var(--ink); padding: 0 .25em; border-radius: 3px; font-weight: 600; }
 
@@ -76,8 +80,8 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .25em; border
   transition: background-color .15s, color .15s, border-color .15s;
 }
 .btn svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: var(--accent-dark); color: #fff; }
+.btn-primary { background: var(--btn); color: var(--on-btn); }
+.btn-primary:hover { background: var(--btn-dark); color: var(--on-btn); }
 .btn-light { background: #fff; color: var(--ink); border-color: var(--line); }
 .btn-light:hover { border-color: var(--ink); color: var(--ink); }
 .btn-lg { font-size: 1.1rem; padding: .85rem 1.5rem; }
@@ -94,12 +98,12 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .25em; border
 .wm-kniff { font-weight: 800; }
 .wm-bit {
   font-family: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace; font-weight: 700; letter-spacing: 0;
-  background: var(--accent); color: #fff; border-radius: 6px; padding: .12em .3em .16em; margin-left: .12em; font-size: .9em;
+  background: var(--btn); color: var(--on-btn); border-radius: 6px; padding: .12em .3em .16em; margin-left: .12em; font-size: .9em;
 }
 .header-call {
   display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
   min-width: 44px; min-height: 44px; padding: .4rem .6rem; border-radius: var(--radius);
-  color: var(--accent); font-weight: 700; text-decoration: none;
+  color: var(--link); font-weight: 700; text-decoration: none;
 }
 .header-call svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .header-call-number { display: none; }
@@ -120,8 +124,8 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .25em; border
 .nav-open .main-nav { display: block; }
 .main-nav ul { list-style: none; margin: 0; padding: 0; }
 .main-nav a { display: block; padding: .8rem .25rem; color: var(--ink); text-decoration: none; font-weight: 600; border-top: 1px solid var(--line); }
-.main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--accent); }
-.main-nav .nav-cta a { color: var(--accent); }
+.main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--link); }
+.main-nav .nav-cta a { color: var(--link); }
 
 @media (min-width: 900px) {
   .header-inner { flex-wrap: nowrap; gap: 1.5rem; }
@@ -129,10 +133,10 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .25em; border
   .main-nav { display: block; width: auto; padding: 0; order: 2; }
   .main-nav ul { display: flex; align-items: center; gap: .25rem; }
   .main-nav a { border: 0; padding: .5rem .75rem; border-radius: var(--radius); }
-  .main-nav .nav-cta a { background: var(--accent); color: #fff; padding: .5rem 1rem; }
-  .main-nav .nav-cta a:hover { background: var(--accent-dark); color: #fff; }
+  .main-nav .nav-cta a { background: var(--btn); color: var(--on-btn); padding: .5rem 1rem; }
+  .main-nav .nav-cta a:hover { background: var(--btn-dark); color: var(--on-btn); }
   .header-call { order: 3; border: 2px solid var(--line); padding: .4rem .9rem; }
-  .header-call:hover { border-color: var(--accent); }
+  .header-call:hover { border-color: var(--link); }
   .header-call-number { display: inline; }
 }
 
@@ -160,9 +164,9 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .25em; border
 @media (min-width: 600px) { .hero-sub { padding: 3.5rem 0; } }
 
 /* Challenge-Teaser Startseite */
-.challenge-teaser { background: var(--accent); color: #fff; }
-.challenge-teaser h2 { color: #fff; }
-.challenge-teaser .btn-primary { background: var(--ink); }
+.challenge-teaser { background: var(--btn); color: var(--on-btn); }
+.challenge-teaser h2 { color: inherit; }
+.challenge-teaser .btn-primary { background: var(--ink); color: #fff; }
 .challenge-teaser .btn-primary:hover { background: #000; }
 .challenge-inner { display: grid; gap: 1.25rem; align-items: center; }
 .challenge-inner p { margin: 0; font-size: 1.1rem; max-width: 42rem; }
@@ -184,7 +188,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .25em; border
 .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; display: flex; flex-direction: column; }
 .card p { color: var(--muted); }
-.card-icon { width: 36px; height: 36px; margin-bottom: .75rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card-icon { width: 36px; height: 36px; margin-bottom: .75rem; fill: none; stroke: var(--link); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .cards-more { margin: 1.5rem 0 0; color: var(--muted); }
 .card-link { margin-top: auto; font-weight: 700; align-self: flex-start; padding: .25rem 0; }
 @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
@@ -197,7 +201,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .25em; border
 /* Beispiele */
 .examples { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
 .examples li { background: #fff; border-radius: var(--radius); padding: 1rem 1.2rem 1rem 3rem; position: relative; border: 1px solid var(--line); }
-.examples li::before { content: "„"; position: absolute; left: 1rem; top: .35rem; font-size: 2rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.examples li::before { content: "„"; position: absolute; left: 1rem; top: .35rem; font-size: 2rem; font-weight: 800; color: var(--link); line-height: 1; }
 @media (min-width: 760px) { .examples { grid-template-columns: repeat(2, 1fr); } }
 
 /* Ablauf */
@@ -226,7 +230,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .25em; border
 @media (min-width: 900px) { .contact-grid { grid-template-columns: 2fr 3fr; gap: 3.5rem; } }
 .contact-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .9rem; }
 .contact-list li { display: flex; gap: .75rem; align-items: flex-start; }
-.contact-list svg { width: 22px; height: 22px; flex: none; margin-top: .2rem; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.contact-list svg { width: 22px; height: 22px; flex: none; margin-top: .2rem; fill: none; stroke: var(--link); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .contact-list a { font-weight: 700; font-size: 1.1rem; overflow-wrap: anywhere; }
 
 .form { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; display: grid; gap: 1rem; }
@@ -238,14 +242,14 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .25em; border
 .form input[type="text"], .form input[type="email"], .form input[type="tel"], .form select, .form textarea {
   width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
   padding: .7rem .8rem; min-height: 48px;
-  border: 1.5px solid #a89c8c; border-radius: 8px; background: #fff;
+  border: 1.5px solid var(--field); border-radius: 8px; background: #fff;
 }
 .form textarea { resize: vertical; min-height: 8rem; }
-.form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible { border-color: var(--accent); outline-offset: 0; }
+.form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible { border-color: var(--link); outline-offset: 0; }
 .form-hint { margin: 0; font-size: .92rem; color: var(--muted); }
 .form .form-row + .form-hint { margin-top: -.5rem; }
 .check { display: flex; gap: .6rem; align-items: flex-start; }
-.check input { width: 1.25rem; height: 1.25rem; margin-top: .2rem; flex: none; accent-color: var(--accent); }
+.check input { width: 1.25rem; height: 1.25rem; margin-top: .2rem; flex: none; accent-color: var(--link); }
 .form .btn { justify-self: start; }
 @media (max-width: 599px) { .form .btn { justify-self: stretch; } }
 .hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
