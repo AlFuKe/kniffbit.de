@@ -19,7 +19,7 @@ Technische Vorlage ist die F.C-Website im Nachbarordner `../F.C Website` (build.
 - **Deploy nur nach ausdrücklicher Bestätigung** durch den Nutzer.
 - **Commits:** Nach jedem gutgeheißenen Schritt ein Commit mit deutscher Beschreibung, vorher `python tools/build.py`. Der Nutzer arbeitet nicht selbst mit Git – „zurück zu Stand X“ heißt: passenden Commit suchen, zeigen, auf Wunsch per neuem Commit wiederherstellen (kein `reset --hard`). Git-Identität ist lokal im Repo gesetzt.
 - **Benennung:** Ordner und Dateien ohne Umlaute und Leerzeichen.
-- **Design:** eigenes, schlichtes Design. Warmes Anthrazit (`--ink`), Sand (`--sand`), gebranntes Orange (`--accent`) für Hauptbuttons und Links. Startseite: dunkler Kopfbereich `.hero`; Unterseiten: heller Kopfbereich `.page-head`. Icons als Inline-SVG (Strich, `currentColor`/CSS), keine Stockfotos.
+- **Design:** eigenes, schlichtes Design. Petrol (`--ink`) für Text und dunkle Flächen, Sonnengelb (`--btn`, dunkle Schrift `--on-btn`) für Hauptbuttons, Wortmarke und Challenge-Block, dunkles Petrol (`--link`) für Links und Icons. Wortmarke kniff`bit` (Partial `wortmarke.html`, „bit“ als gelber Chip in Monospace-Systemschrift). Startseite: dunkler Kopfbereich `.hero`; Unterseiten `.page-head` bzw. `.hero-sub`. Icons als Inline-SVG, keine Stockfotos. Farben nur über die Variablen in `:root` ändern, Kontrast WCAG AA prüfen. (Variante gewählt 12/2026 nach Vergleich: Anthrazit/Orange wirkte zu sehr nach Handwerk.)
 
 ## Struktur
 

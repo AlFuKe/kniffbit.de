@@ -18,19 +18,19 @@
 }
 
 :root {
-  --ink: #2a2521;          /* Text, dunkle Flächen */
-  --muted: #5e554d;        /* Nebentext */
-  --bg: #fdfbf7;           /* Seite */
-  --sand: #f4ede2;         /* abgesetzte Abschnitte */
-  --line: #e3d9c9;         /* Linien, Rahmen */
-  --light: #cfc4b4;        /* Text auf dunklem Grund (Nebentext) */
-  --btn: #b5470c;          /* Hauptbuttons, Wortmarke „bit“, Challenge-Block */
-  --btn-dark: #8f380a;     /* Hover */
-  --on-btn: #fff;          /* Text auf --btn */
-  --link: #b5470c;         /* Links und Icons auf hellem Grund (mind. 4,5:1 auf Weiß) */
-  --link-dark: #8f380a;
-  --accent-soft: #f0a46b;  /* Akzent auf dunklem Grund */
-  --field: #a89c8c;        /* Rahmen der Formularfelder */
+  --ink: #14424a;          /* Petrol: Text, dunkle Flächen */
+  --muted: #4a5f63;        /* Nebentext */
+  --bg: #f8fbfb;           /* Seite */
+  --sand: #e8f1f1;         /* abgesetzte Abschnitte */
+  --line: #d2e2e3;         /* Linien, Rahmen */
+  --light: #c9dcde;        /* Text auf dunklem Grund (Nebentext) */
+  --btn: #f5b83d;          /* Sonnengelb: Hauptbuttons, Wortmarke „bit“, Challenge-Block */
+  --btn-dark: #e0a21f;     /* Hover */
+  --on-btn: #14424a;          /* Text auf --btn */
+  --link: #0e6670;         /* Links und Icons auf hellem Grund (mind. 4,5:1 auf Weiß) */
+  --link-dark: #0a4f57;
+  --accent-soft: #f5b83d;  /* Akzent auf dunklem Grund */
+  --field: #6f8b8f;        /* Rahmen der Formularfelder */
   --todo: #ffe36e;
   --radius: 10px;
   --wrap: 1120px;
@@ -275,7 +275,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .25em; border
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
   display: grid; grid-template-columns: 1fr 1fr; gap: .5rem;
   padding: .6rem var(--pad) calc(.6rem + env(safe-area-inset-bottom));
-  background: rgba(253, 251, 247, .97); border-top: 1px solid var(--line);
+  background: rgba(248, 251, 251, .97); border-top: 1px solid var(--line);
 }
 .call-bar .btn { min-height: 46px; padding: .5rem .75rem; }
 @media (min-width: 900px) {
