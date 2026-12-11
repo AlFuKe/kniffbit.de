@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 const TOPICS = [
     'allgemein' => 'Etwas anderes',
-    'montage'   => 'Möbel aufbauen, Montage',
-    'reparatur' => 'Kleinreparatur',
-    'technik'   => 'Technik einrichten',
-    'pc-handy'  => 'PC- oder Handyhilfe',
+    'netzwerk'  => 'WLAN und Netzwerk',
+    'pc'        => 'PC und Laptop',
+    'handy'     => 'Handy und Tablet',
+    'geraete'   => 'Drucker, Fernseher, Smart Home',
+    'betrieb'   => 'Büro oder Betrieb',
 ];
 
 function redirect_to(string $page): never
@@ -267,7 +268,7 @@ $lines = [
     'Ort:       ' . ($place !== '' ? $place : '–'),
     'Zeitpunkt: ' . date('d.m.Y H:i'),
     '',
-    'Was ist zu tun:',
+    'Was funktioniert nicht:',
     $message,
 ];
 

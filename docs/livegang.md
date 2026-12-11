@@ -5,8 +5,9 @@ Nicht Teil der Testseite. Erst wenn alles geklärt ist: `NOINDEX=0` in deploy.sh
 ## Rechtliches und Organisation
 
 - [ ] **Gewerbeanmeldung** (Stadt Kempten), Art der Tätigkeit sauber beschreiben.
-- [ ] **Abgrenzung zum Handwerk:** welche Tätigkeiten zulassungsfrei sind (Anlage B HwO bzw. handwerksähnlich, „Minderhandwerk“/einfache Tätigkeiten) und was zulassungspflichtig wäre (Anlage A, z. B. Elektro, Installateur). Bei der Handwerkskammer Schwaben nachfragen. Danach Liste „Was ich nicht mache“ und Karte „Anbringen und Montieren“ (Lampen) anpassen.
-- [ ] **Betriebshaftpflicht** (inkl. Schäden an fremden Sachen / Bearbeitungsschäden, Schlüsselverlust).
+- [ ] **Abgrenzung:** IT-Service/Technik-Hilfe ist zulassungsfrei. Grenze zur Elektroinstallation einhalten (nur steckerfertige Geräte, keine Arbeiten an der Hausinstallation, auch bei Smart Home).
+- [ ] **Betriebs- bzw. IT-Haftpflicht** (Vermögensschäden, z. B. Datenverlust beim Kunden; Sachschäden an Geräten).
+- [ ] **Datenschutz beim Kunden:** Umgang mit Zugriff auf fremde Daten/Geräte; für Betriebe ggf. AV-Vertrag (Art. 28 DSGVO) als Vorlage bereithalten. Fernwartung nur mit DSGVO-tauglichem Werkzeug.
 - [ ] **Nebentätigkeit:** Vereinbarkeit mit Hauptberuf und F.C (Arbeitsvertrag, Wettbewerb, Zeitumfang).
 - [ ] **Umsatzsteuer:** Kleinunternehmerregelung (§ 19 UStG) ja/nein; Angabe im Impressum und bei den Preisen.
 - [ ] **Preise und Anfahrt:** Stundensatz, Taktung, Mindestdauer, Anfahrtspauschale, Einzugsgebiet/Radius.
@@ -14,7 +15,7 @@ Nicht Teil der Testseite. Erst wenn alles geklärt ist: `NOINDEX=0` in deploy.sh
 
 ## Technik
 
-- [ ] Name festlegen → `SITE["name"]`, `SITE_NAME_IS_WORKING_TITLE = False`, Logo-Text, ggf. Icon.
+- [ ] Name festlegen (Favorit: Kniffbit, kniffbit.de/.com am 11.12.2026 frei; DPMA-Markenrecherche) → `SITE["name"]`, `SITE_NAME_IS_WORKING_TITLE = False`, Logo-Text, ggf. Icon.
 - [ ] Domain registrieren (netcup), in Plesk anlegen, SSL (Let's Encrypt), PHP 8.5, open_basedir.
 - [ ] `WEB_DIR`, `SITE_URL` in deploy.sh; `base_url` in build.py; www-Regel in `public/.htaccess` aktivieren.
 - [ ] Postfach der Domain anlegen; Versandweg entscheiden (`mail` oder `graph`); `config.php` auf dem Server.

@@ -1,4 +1,4 @@
-# Reparatur-Service – Apache-Konfiguration (netcup Webhosting)
+# Technik-Hilfe – Apache-Konfiguration (netcup Webhosting)
 
 Options -Indexes -MultiViews
 DirectoryIndex index.html

@@ -42,7 +42,7 @@ OUT = ROOT / "public"
 # deploy.sh verweigert den Livegang (NOINDEX=0), solange --live-check etwas findet.
 # ---------------------------------------------------------------------------
 SITE = {
-    "name": "Hilfe & Reparatur Kempten",            # Arbeitstitel, Name noch offen
+    "name": "Technik-Hilfe Kempten",                # Arbeitstitel, Name noch offen (Favorit: Kniffbit)
     "base_url": "https://www.example.com",          # PLATZHALTER: Domain noch offen
     "phone": "+49 000 0000000",                     # PLATZHALTER: Anzeige
     "phone_e164": "+490000000000",                  # PLATZHALTER: für tel:-Links und JSON-LD
@@ -75,7 +75,7 @@ def open_placeholders() -> list[str]:
 
 
 def render_jsonld(out_name: str, meta: dict) -> str:
-    """Strukturierte Daten (JSON-LD) für die Startseite: lokaler Handwerks-/Haushaltsservice mit Einzugsgebiet.
+    """Strukturierte Daten (JSON-LD) für die Startseite: lokaler Technik-Service mit Einzugsgebiet.
     Reiner Datenblock, kein ausführbares Skript, daher mit der CSP (script-src 'self') vereinbar.
     Bewusst ohne Adresse, Öffnungszeiten und Preise, solange diese nicht feststehen."""
     if out_name != "index.html":
@@ -83,7 +83,7 @@ def render_jsonld(out_name: str, meta: dict) -> str:
     geo = SITE["geo"]
     data = {
         "@context": "https://schema.org",
-        "@type": "HomeAndConstructionBusiness",
+        "@type": "LocalBusiness",
         "@id": BASE_URL + "/#betrieb",
         "name": SITE["name"],
         "description": meta["description"],
@@ -99,8 +99,9 @@ def render_jsonld(out_name: str, meta: dict) -> str:
              "geoRadius": geo["radius_m"]},
             *({"@type": "City", "name": p} for p in SITE["places"]),
         ],
-        "knowsAbout": ["Möbelmontage", "Kleinreparaturen", "Wandmontage", "WLAN einrichten",
-                       "Drucker einrichten", "Fernseher einrichten", "Smart Home", "PC-Hilfe", "Handy-Hilfe"],
+        "knowsAbout": ["WLAN", "Heimnetzwerk", "Mesh-WLAN", "PC-Hilfe", "Laptop einrichten", "Datensicherung",
+                       "Smartphone einrichten", "Tablet", "Drucker einrichten", "Fernseher einrichten", "Streaming",
+                       "Smart Home", "IT-Service für kleine Betriebe"],
     }
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f'<script type="application/ld+json">{text}</script>'

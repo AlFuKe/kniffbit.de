@@ -1,6 +1,6 @@
-# Reparatur-Website (Arbeitstitel) – Testseite
+# Technik-Hilfe Kempten (Arbeitstitel, Favorit: Kniffbit) – Testseite
 
-Statische Website für einen privaten Reparatur- und Hilfe-Service am Abend und am Wochenende in Kempten und Umgebung („Ich repariere und richte Dinge bei Ihnen zu Hause“). Stand: Testseite, Inhalte sind Platzhalter. Hosting: netcup Webhosting (Plesk, Apache, PHP 8.5, SSH chroot). Sprache: Deutsch.
+Statische Website für einen Technik-Service vor Ort in Kempten und Umgebung: Technikprobleme lösen für Privatleute und kleine Betriebe (WLAN/Netzwerk, PC, Handy/Tablet, Drucker, TV, Smart Home, kleine Büros). **Kein Möbelaufbau, keine Handwerksarbeiten, keine Elektroinstallation.** Zeiten flexibel (nicht nur abends), der Name soll das nicht festlegen. Stand: Testseite, Inhalte sind Platzhalter. Hosting: netcup Webhosting (Plesk, Apache, PHP 8.5, SSH chroot). Sprache: Deutsch.
 
 Technische Vorlage ist die F.C-Website im Nachbarordner `../F.C Website` (build.py, serve.py, deploy.sh, .htaccess, Kontaktformular). Von dort **nichts Inhaltliches** übernehmen (Texte, Leistungen, Farben, Logo, Bilder, Animationen).
 
@@ -42,13 +42,13 @@ private/                = privater Ordner auf dem Server (außerhalb Web-Root)
   kontakt-handler.php   Validierung, Spamschutz, Versand per PHP mail() oder Microsoft Graph
   selbsttest.php        wöchentlicher Selbsttest (Plesk-Aufgabe)
   config.example.php    Vorlage für config.php
-docs/livegang.md        Was vor dem Livegang zu klären ist (Gewerbe, Handwerksrecht, Haftpflicht, Nebentätigkeit, Preise)
+docs/livegang.md        Was vor dem Livegang zu klären ist (Gewerbe, Haftpflicht, Nebentätigkeit, Preise, Name/Domain)
 deploy.sh               Deploy-Skript (Git Bash)
 ```
 
 **Betriebsdaten** (Name, Domain, Telefon, E-Mail, Einzugsgebiet) stehen zentral in `SITE` in `tools/build.py` und werden über `{{site_name}}`, `{{phone}}`, `{{phone_href}}`, `{{email}}`, `{{area}}`, `{{base_url}}` überall eingesetzt (auch in Partials und Seiten). Platzhalter dort erkennt `python tools/build.py --live-check`. Navigation: `NAV` in build.py.
 
-**Strukturierte Daten:** Startseite als `HomeAndConstructionBusiness` mit Einzugsgebiet (GeoCircle um Kempten + Orte). Bewusst ohne Straße, Öffnungszeiten und Preise, bis diese feststehen; dann in `render_jsonld` ergänzen.
+**Strukturierte Daten:** Startseite als `LocalBusiness` mit Einzugsgebiet (GeoCircle um Kempten + Orte). Bewusst ohne Straße, Öffnungszeiten und Preise, bis diese feststehen; dann in `render_jsonld` ergänzen.
 
 ## Workflow
 
