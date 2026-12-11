@@ -38,7 +38,7 @@ public/                 = Web-Root auf dem Server
   css/ js/ img/ fonts/  Assets (direkt bearbeiten)
   img/og-bild.jpg       Vorschaubild 1200×630 für geteilte Links
   kontakt.php           Einstieg Formular, bindet private/kontakt-handler.php ein
-  .htaccess             HTTPS (www-Regel für den Livegang vorbereitet), Adressen ohne .html, Security-Header, CSP, Caching
+  .htaccess             GENERIERT aus src/htaccess: HTTPS, Adressen ohne .html, Security-Header, CSP, Caching
 private/                = privater Ordner auf dem Server (außerhalb Web-Root)
   kontakt-handler.php   Validierung, Spamschutz, Versand per PHP mail() oder Microsoft Graph
   selbsttest.php        wöchentlicher Selbsttest (Plesk-Aufgabe)
@@ -55,7 +55,7 @@ deploy.sh               Deploy-Skript (Git Bash)
 
 ```bash
 python tools/build.py        # nach jeder Änderung in src/
-python tools/serve.py        # Vorschau: http://localhost:8000
+python tools/serve.py        # Vorschau: http://localhost:8000/kniffbit/
 git add -A && git commit -m "…"
 ./deploy.sh                  # fragt vor dem Deploy nach (nur nach Bestätigung durch den Nutzer)
 ```
@@ -69,14 +69,15 @@ Server: netcup Webhosting 2000 (Plesk), geteiltes Paket. SSH wie bei F.C: `hosti
 | Zweck | Pfad (chroot) |
 |---|---|
 | Bare-Repo | `/git/Kniffbit-Website.git` |
-| Web-Ordner | **offen** – (Sub-)Domain erst in Plesk anlegen, dann `WEB_DIR` in deploy.sh |
+| Web-Ordner (Test) | `/test.fusz-consulting.de/httpdocs/kniffbit` → https://test.fusz-consulting.de/kniffbit/ (Unterordner der F.C-Testdomain, dort liegen auch die Rosskopf-Entwürfe; robots.txt und X-Robots-Tag der Testdomain sperren Suchmaschinen) |
 | Privat (Handler, config.php) | `/private/Kniffbit-Website` |
 | Backups lokal | `../Kniffbit-Website-Backups` |
 
-- Solange `WEB_DIR`/`SITE_URL` Platzhalter sind, bricht deploy.sh ab (auch `--setup`).
+- **Unterpfad:** `base_url` in build.py enthält den Unterpfad (`/kniffbit`). build.py erzeugt daraus `public/.htaccess` (Quelle `src/htaccess`, RewriteBase, ErrorDocument) und `<base>` der 404-Seite; serve.py zeigt die Vorschau ebenfalls unter `/kniffbit/`. Beim Livegang `base_url` auf die eigene Domain ohne Unterpfad, `WEB_DIR`/`SITE_URL` in deploy.sh anpassen.
+- Im F.C-Testordner darf deploy.sh nur genau `TEST_SUBDIR` und nur mit `NOINDEX=1` beschreiben.
 - `NOINDEX=1` (Standard, Testseite): robots.txt „Disallow“ + `X-Robots-Tag: noindex`; offene Punkte nur als Warnung.
 - `NOINDEX=0` (Livegang): offene Punkte (`class="todo"`) und Platzhalter in `SITE` blockieren; `SITE_URL` muss `base_url` in build.py entsprechen.
-- `FOREIGN_DIRS` in deploy.sh: beim `--setup` die tatsächlichen Ordnernamen der anderen Seiten (auch Max) per `ls /` prüfen und ergänzen.
+- `FOREIGN_DIRS` in deploy.sh: Ordner der anderen Seiten (Stand 12/2026: F.C, Esther, Max, alexander-fusz.de, mep-training.de, Rosskopf). Kommen Seiten dazu, ergänzen.
 - PHP der Domain in Plesk auf 8.5, **open_basedir** wie bei F.C auf `{WEBSPACEROOT}{/}{:}{TMP}{/}{:}{/}var{/}lib{/}php{/}sessions` (sonst 500, weil der private Ordner außerhalb des Docroots liegt).
 
 ## Kontaktformular

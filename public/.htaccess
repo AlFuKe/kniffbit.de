@@ -1,12 +1,14 @@
-# Technik-Hilfe – Apache-Konfiguration (netcup Webhosting)
+# Kniffbit – Apache-Konfiguration (netcup Webhosting)
+# QUELLE: src/htaccess. public/.htaccess wird von tools/build.py erzeugt (Platzhalter base_path = Unterpfad oder leer).
 
 Options -Indexes -MultiViews
 DirectoryIndex index.html
 AddDefaultCharset UTF-8
-ErrorDocument 404 /404.html
+ErrorDocument 404 /kniffbit/404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteBase /kniffbit/
 
   # Livegang: Domain ohne www -> www (Domain eintragen und Kommentarzeichen entfernen)
   # RewriteCond %{HTTP_HOST} ^DOMAIN\.de$ [NC]
@@ -23,20 +25,20 @@ ErrorDocument 404 /404.html
 
   # Adressen ohne .html: /seite.html → /seite (301), /index.html → /
   # (THE_REQUEST statt URI, damit die interne Weiterleitung unten keine Schleife auslöst)
-  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
-  RewriteRule ^ / [R=301,L]
-  RewriteCond %{THE_REQUEST} \s/+([a-z0-9-]+)\.html[\s?] [NC]
-  RewriteRule ^ /%1 [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/kniffbit/+index\.html[\s?] [NC]
+  RewriteRule ^ /kniffbit/ [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/kniffbit/+([a-z0-9-]+)\.html[\s?] [NC]
+  RewriteRule ^ /kniffbit/%1 [R=301,L]
 
   # /seite/ → /seite
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
-  RewriteRule ^([a-z0-9-]+)/$ /$1 [R=301,L]
+  RewriteCond %{DOCUMENT_ROOT}/kniffbit/$1.html -f
+  RewriteRule ^([a-z0-9-]+)/$ /kniffbit/$1 [R=301,L]
 
   # /seite liefert seite.html aus (intern, Adresse bleibt ohne .html)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteCond %{DOCUMENT_ROOT}/kniffbit/$1.html -f
   RewriteRule ^([a-z0-9-]+)$ $1.html [L]
 
   # Nur kontakt.php darf als PHP aufgerufen werden

@@ -17,10 +17,12 @@ Front-Matter-Schlüssel:
   robots       optional, z. B. "noindex"
   script       optional, zusätzliches JS unter /js/
   body         optional, CSS-Klasse für <body> (Startseite: "home")
-  base         optional, <base href> (nur 404.html: "/" – wird auch unter tiefen URLs ausgeliefert)
+  base         optional, <base href>; "auto" = Wurzel der Seite inkl. Unterpfad (nur 404.html – wird auch unter tiefen URLs ausgeliefert)
 
 Seitenweite Platzhalter in Layout, Partials und Seiten (Werte aus SITE):
-  {{site_name}} {{phone}} {{phone_href}} {{email}} {{area}} {{base_url}}
+  {{site_name}} {{phone}} {{phone_href}} {{email}} {{area}} {{base_url}} {{base_path}}
+
+src/htaccess wird mit {{base_path}} nach public/.htaccess geschrieben (Seite an der Wurzel oder in einem Unterordner).
 
 Nur Standardbibliothek, keine Abhängigkeiten.
 """
@@ -32,6 +34,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -43,7 +46,9 @@ OUT = ROOT / "public"
 # ---------------------------------------------------------------------------
 SITE = {
     "name": "Kniffbit",                             # Name (Marken-/DPMA-Prüfung vor Livegang)
-    "base_url": "https://www.example.com",          # PLATZHALTER: Domain noch offen
+    # Öffentliche Adresse inkl. Unterpfad, ohne / am Ende. Testseite liegt als Unterordner auf der F.C-Testdomain;
+    # beim Livegang z. B. "https://www.kniffbit.de" (dann ohne Unterpfad).
+    "base_url": "https://test.fusz-consulting.de/kniffbit",
     "phone": "+49 000 0000000",                     # PLATZHALTER: Anzeige
     "phone_e164": "+490000000000",                  # PLATZHALTER: für tel:-Links und JSON-LD
     "email": "kontakt@example.com",                 # PLATZHALTER
@@ -53,10 +58,11 @@ SITE = {
     "places": ["Kempten (Allgäu)", "Waltenhofen", "Sulzberg", "Durach", "Wiggensbach",
                "Buchenberg", "Altusried", "Dietmannsried", "Lauben", "Betzigau", "Haldenwang"],
 }
-SITE_PLACEHOLDER_MARKERS = ("PLATZHALTER", "example.com", "0000000")
+SITE_PLACEHOLDER_MARKERS = ("PLATZHALTER", "example.com", "0000000", "test.fusz-consulting.de")
 SITE_NAME_IS_WORKING_TITLE = True   # auf False setzen nach DPMA-Recherche und Domain-Registrierung
 
 BASE_URL = SITE["base_url"]
+BASE_PATH = urlparse(BASE_URL).path.rstrip("/")   # "" an der Domain-Wurzel, sonst z. B. "/kniffbit"
 
 # (id, Label, Datei)
 NAV = [
@@ -155,6 +161,7 @@ def site_tokens() -> dict[str, str]:
         "{{email}}": html.escape(SITE["email"]),
         "{{area}}": html.escape(SITE["area"]),
         "{{base_url}}": BASE_URL,
+        "{{base_path}}": BASE_PATH,
     }
 
 
@@ -178,7 +185,7 @@ def check_links(pages: dict[str, str]) -> list[str]:
     for name, content in pages.items():
         for ref in re.findall(r'(?:href|src|srcset)="([^"#?]+)', content):
             ref = ref.split(" ")[0]
-            if re.match(r"^(https?:|mailto:|tel:|data:)", ref) or ref in ("", "/", "./"):
+            if re.match(r"^(https?:|mailto:|tel:|data:)", ref) or ref in ("", "/", "./", BASE_PATH + "/"):
                 continue
             if re.fullmatch(r"[a-z0-9-]+", ref):
                 ref += ".html"
@@ -248,7 +255,7 @@ def build() -> dict[str, str]:
             "{{canonical}}": page_url(out_name),
             "{{robots}}": meta.get("robots", "index, follow"),
             "{{body_class}}": meta.get("body", ""),
-            "{{base}}": f'<base href="{meta["base"]}">' if "base" in meta else "",
+            "{{base}}": f'<base href="{BASE_PATH + "/" if meta["base"] == "auto" else meta["base"]}">' if "base" in meta else "",
             "{{nav}}": render_nav(meta.get("nav", "")),
             "{{extra_js}}": f'<script src="js/{script}" defer></script>' if script else "",
             "{{jsonld}}": render_jsonld(out_name, meta),
@@ -287,6 +294,7 @@ def main() -> None:
         write_if_changed(OUT / name, content, changed)
     write_if_changed(OUT / "sitemap.xml", render_sitemap(pages), changed)
     write_if_changed(OUT / "robots.txt", render_robots(), changed)
+    write_if_changed(OUT / ".htaccess", (SRC / "htaccess").read_text(encoding="utf-8").replace("{{base_path}}", BASE_PATH), changed)
     errors = check_links(pages) + check_csp(pages)
     for e in errors:
         print("FEHLER:", e)

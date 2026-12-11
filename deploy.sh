@@ -39,17 +39,22 @@ SSH_KEY="$HOME/.ssh/fc_netcup_ed25519"      # gleicher Hosting-Zugang wie F.C; �
 # Pfade in der chroot-SSH-Umgebung (/ = Basisverzeichnis des Webhostings, nicht öffentlich)
 PROJECT="Kniffbit-Website"                 # Projektname (Ordner, Repo, Bundles, Marke .projekt)
 REMOTE_REPO="/git/${PROJECT}.git"           # Bare-Repo
-WEB_DIR="/PLATZHALTER-DOMAIN/httpdocs"      # Web-Ordner der neuen (Sub-)Domain, erst in Plesk anlegen, dann hier eintragen
+WEB_DIR="/test.fusz-consulting.de/httpdocs/kniffbit"   # Testseite: Unterordner der F.C-Testdomain (Livegang: eigene Domain)
 PRIVATE_DIR="/private/${PROJECT}"           # Handler, config.php
 LOCAL_BACKUP_DIR="../${PROJECT}-Backups"    # Git-Bundles lokal (außerhalb des Repos)
 KEEP_BUNDLES=10
 BRANCH="main"
 REMOTE_NAME="server"
-SITE_URL="https://PLATZHALTER-DOMAIN"       # muss beim Livegang zu BASE_URL in tools/build.py passen
+SITE_URL="https://test.fusz-consulting.de/kniffbit"     # muss zu base_url in tools/build.py passen
 NOINDEX=1                                   # 1 = Test-Seite: Suchmaschinen aussperren. Beim Livegang auf 0 setzen.
 
+# Einzige erlaubte Ausnahme: der eigene Unterordner auf der F.C-Testdomain (nur Testmodus, nur dieser Ordner)
+TEST_SUBDIR="/test.fusz-consulting.de/httpdocs/kniffbit"
+
 # Ordner der anderen Seiten im Paket – hier wird nie hineingeschrieben
-FOREIGN_DIRS=(/fusz-consulting.de /test.fusz-consulting.de /esther-fusz.de /alexander-fusz.de /git/F.C-Website.git /private/F.C-Website)
+FOREIGN_DIRS=(/fusz-consulting.de /test.fusz-consulting.de /esther-fusz.de /alexander-fusz.de /max-fusz.de /mep-training.de
+              /git/F.C-Website.git /git/Dr-Rosskopf-Website.git
+              /private/F.C-Website /private/Dr-Rosskopf-Website /private/Esther-Website)   # Stand Server 12/2026
 # ---------------------------------------------------------------------------
 
 cd "$(dirname "$0")"
@@ -67,8 +72,12 @@ PY=$(command -v python || command -v python3 || true)
 for v in WEB_DIR PRIVATE_DIR REMOTE_REPO SITE_URL; do
   [[ "${!v}" == *PLATZHALTER* ]] && die "$v ist noch ein Platzhalter (${!v}). Erst Domain/Ordner festlegen."
 done
+if [[ "$WEB_DIR" == "$TEST_SUBDIR" && "$NOINDEX" != "1" ]]; then
+  die "Im F.C-Testordner nur im Testmodus (NOINDEX=1). Für den Livegang eigene Domain eintragen."
+fi
 for f in "${FOREIGN_DIRS[@]}"; do
   for v in WEB_DIR PRIVATE_DIR REMOTE_REPO; do
+    [[ "$v" == WEB_DIR && "$WEB_DIR" == "$TEST_SUBDIR" ]] && continue
     [[ "${!v}" == "$f" || "${!v}" == "$f"/* ]] && die "$v ($(printf %s "${!v}")) liegt im Ordner einer anderen Seite ($f)."
   done
 done
@@ -151,9 +160,8 @@ if grep -l 'class="todo"' public/*.html >/dev/null 2>&1; then
 fi
 if [[ "$NOINDEX" != "1" ]]; then
   "$PY" tools/build.py --live-check || die "Betriebsdaten unvollständig (siehe oben)."
-  grep -q "BASE_URL = SITE\[\"base_url\"\]" tools/build.py && grep -q "\"base_url\": \"$SITE_URL\"" tools/build.py \
-    || die "SITE_URL ($SITE_URL) passt nicht zu base_url in tools/build.py."
 fi
+grep -q "\"base_url\": \"$SITE_URL\"" tools/build.py || die "SITE_URL ($SITE_URL) passt nicht zu base_url in tools/build.py."
 
 [[ -z "$(git status --porcelain)" ]] || { git status --short; die "Arbeitsverzeichnis nicht sauber. Erst committen."; }
 
