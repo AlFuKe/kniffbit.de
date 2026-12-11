@@ -37,7 +37,7 @@ SSH_PORT="22"
 SSH_KEY="$HOME/.ssh/fc_netcup_ed25519"      # gleicher Hosting-Zugang wie F.C; öffentlicher Teil liegt in /.ssh/authorized_keys
 
 # Pfade in der chroot-SSH-Umgebung (/ = Basisverzeichnis des Webhostings, nicht öffentlich)
-PROJECT="Reparatur-Website"                 # Projektname (Ordner, Repo, Bundles, Marke .projekt)
+PROJECT="Kniffbit-Website"                 # Projektname (Ordner, Repo, Bundles, Marke .projekt)
 REMOTE_REPO="/git/${PROJECT}.git"           # Bare-Repo
 WEB_DIR="/PLATZHALTER-DOMAIN/httpdocs"      # Web-Ordner der neuen (Sub-)Domain, erst in Plesk anlegen, dann hier eintragen
 PRIVATE_DIR="/private/${PROJECT}"           # Handler, config.php

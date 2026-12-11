@@ -42,7 +42,7 @@ OUT = ROOT / "public"
 # deploy.sh verweigert den Livegang (NOINDEX=0), solange --live-check etwas findet.
 # ---------------------------------------------------------------------------
 SITE = {
-    "name": "Technik-Hilfe Kempten",                # Arbeitstitel, Name noch offen (Favorit: Kniffbit)
+    "name": "Kniffbit",                             # Name (Marken-/DPMA-Prüfung vor Livegang)
     "base_url": "https://www.example.com",          # PLATZHALTER: Domain noch offen
     "phone": "+49 000 0000000",                     # PLATZHALTER: Anzeige
     "phone_e164": "+490000000000",                  # PLATZHALTER: für tel:-Links und JSON-LD
@@ -54,7 +54,7 @@ SITE = {
                "Buchenberg", "Altusried", "Dietmannsried", "Lauben", "Betzigau", "Haldenwang"],
 }
 SITE_PLACEHOLDER_MARKERS = ("PLATZHALTER", "example.com", "0000000")
-SITE_NAME_IS_WORKING_TITLE = True   # auf False setzen, sobald der Name feststeht
+SITE_NAME_IS_WORKING_TITLE = True   # auf False setzen nach DPMA-Recherche und Domain-Registrierung
 
 BASE_URL = SITE["base_url"]
 

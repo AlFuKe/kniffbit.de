@@ -2,7 +2,7 @@
 /**
  * Wöchentlicher Selbsttest des Kontaktformulars (Plesk-Aufgabe, z. B. dienstags 10:00 Uhr).
  * Plesk → Geplante Aufgaben → PHP-Skript, Pfad OHNE führenden Schrägstrich:
- *   private/Reparatur-Website/selbsttest.php
+ *   private/Kniffbit-Website/selbsttest.php
  *
  * Schickt eine echte Anfrage über <site_url>/kontakt.php – also genau den Weg, den Besucher nehmen
  * (Webserver → PHP → Versand → Postfach laut config.php 'to').

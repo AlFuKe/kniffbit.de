@@ -1,4 +1,4 @@
-# Technik-Hilfe Kempten (Arbeitstitel, Favorit: Kniffbit) – Testseite
+# Kniffbit – Testseite
 
 Statische Website für einen Technik-Service vor Ort in Kempten und Umgebung: Technikprobleme lösen für Privatleute und kleine Betriebe (WLAN/Netzwerk, PC, Handy/Tablet, Drucker, TV, Smart Home, kleine Büros), dazu kleine Reparaturen nebenbei (Abfluss frei machen, Siphon, TV-Wandmontage). **Kein Möbelaufbau, keine Elektro-, Gas-, Heizungs- oder Trinkwasserinstallation.** Zeiten flexibel (nicht nur abends), der Name soll das nicht festlegen. Stand: Testseite, Inhalte sind Platzhalter. Hosting: netcup Webhosting (Plesk, Apache, PHP 8.5, SSH chroot). Sprache: Deutsch.
 
@@ -14,6 +14,7 @@ Technische Vorlage ist die F.C-Website im Nachbarordner `../F.C Website` (build.
 - **Barrierearm:** semantisches HTML, Alt-Texte, Kontrast mind. WCAG AA (Farben in `style.css` geprüft), Skip-Link, Tastaturbedienung, Fokus sichtbar.
 - **Keine erfundenen Bewertungen, Kundenstimmen oder Zahlen.** Fehlendes als `<mark class="todo">…</mark>` markieren (gelb). `grep -r 'class="todo"' src/`
 - **Zugangsdaten** nur in `private/config.php` (gitignored, nur auf dem Server, nie committen, nie in `public/`).
+- **GitHub:** privates Repo `AlFuKe/kniffbit.de` als Sicherung (Remote `origin`). Zugriff nur per **Deploy-Key** `~/.ssh/kniffbit_github_ed25519` (SSH-Alias `github-kniffbit` in `~/.ssh/config`, Schreibrecht nur für dieses Repo), bewusst kein `gh auth login`. Nach jedem Commit `git push origin main`; deploy.sh pusht zusätzlich.
 - **Andere Seiten im netcup-Paket nie anfassen** (F.C, Esther, Max, alexander-fusz.de). deploy.sh sperrt deren Ordner (`FOREIGN_DIRS`) und schreibt die Projektmarke `.projekt` in den Web-Ordner.
 - **Deploy nur nach ausdrücklicher Bestätigung** durch den Nutzer.
 - **Commits:** Nach jedem gutgeheißenen Schritt ein Commit mit deutscher Beschreibung, vorher `python tools/build.py`. Der Nutzer arbeitet nicht selbst mit Git – „zurück zu Stand X“ heißt: passenden Commit suchen, zeigen, auf Wunsch per neuem Commit wiederherstellen (kein `reset --hard`). Git-Identität ist lokal im Repo gesetzt.
@@ -67,10 +68,10 @@ Server: netcup Webhosting 2000 (Plesk), geteiltes Paket. SSH wie bei F.C: `hosti
 
 | Zweck | Pfad (chroot) |
 |---|---|
-| Bare-Repo | `/git/Reparatur-Website.git` |
+| Bare-Repo | `/git/Kniffbit-Website.git` |
 | Web-Ordner | **offen** – (Sub-)Domain erst in Plesk anlegen, dann `WEB_DIR` in deploy.sh |
-| Privat (Handler, config.php) | `/private/Reparatur-Website` |
-| Backups lokal | `../Reparatur-Website-Backups` |
+| Privat (Handler, config.php) | `/private/Kniffbit-Website` |
+| Backups lokal | `../Kniffbit-Website-Backups` |
 
 - Solange `WEB_DIR`/`SITE_URL` Platzhalter sind, bricht deploy.sh ab (auch `--setup`).
 - `NOINDEX=1` (Standard, Testseite): robots.txt „Disallow“ + `X-Robots-Tag: noindex`; offene Punkte nur als Warnung.
@@ -84,7 +85,7 @@ Server: netcup Webhosting 2000 (Plesk), geteiltes Paket. SSH wie bei F.C: `hosti
 - Spamschutz: Honeypot `website`, Zeit-Check über `ts` (unter 3 s = Bot), Ratenbegrenzung 5/Stunde je gesalzenem IP-Hash in `private/var/ratelimit/`. Bei Bot-Verdacht Erfolg vortäuschen.
 - Ergebnis-Redirects: `danke` / `kontakt-fehler`.
 - **Versandweg offen** (`transport` in config.php): `mail` = PHP mail() über netcup mit Postfach der Domain als Absender (einfach, kein M365 nötig) oder `graph` = Microsoft Graph wie bei F.C (eigenes Postfach, eigene App-Registrierung mit Zertifikat, RBAC for Applications nur für dieses Postfach). Datenschutz Ziffer 7 entsprechend anpassen.
-- **Wöchentlicher Selbsttest:** Plesk → Geplante Aufgaben → PHP-Skript, Pfad **ohne** führenden Schrägstrich: `private/Reparatur-Website/selbsttest.php`, Benachrichtigung nur bei Fehlern. Betreff „[TEST] Wöchentlicher Selbsttest …“, erkannt per HMAC mit `salt`.
+- **Wöchentlicher Selbsttest:** Plesk → Geplante Aufgaben → PHP-Skript, Pfad **ohne** führenden Schrägstrich: `private/Kniffbit-Website/selbsttest.php`, Benachrichtigung nur bei Fehlern. Betreff „[TEST] Wöchentlicher Selbsttest …“, erkannt per HMAC mit `salt`.
 - Benötigt PHP ≥ 8.1 mit mbstring (bei `graph` zusätzlich curl, openssl).
 
 ## Offene Punkte
