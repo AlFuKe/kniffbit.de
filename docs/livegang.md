@@ -21,5 +21,9 @@ Nicht Teil der Testseite. Erst wenn alles geklärt ist: `NOINDEX=0` in deploy.sh
 - [ ] Postfach der Domain anlegen; Versandweg entscheiden (`mail` oder `graph`); `config.php` auf dem Server.
 - [ ] Plesk-Aufgabe Selbsttest einrichten.
 - [ ] Telefonnummer (eigene Nummer für den Service?) und E-Mail eintragen.
+- [ ] **KI-Telefonassistent** (Anrufe annehmen, Anliegen aufnehmen, Zusammenfassung per E-Mail/SMS, Rückruf abends). Recherche 12/2026: Einstieg ca. 39–120 € netto/Monat, z. B. IONOS (ab 39 € für 30 Anrufe, dann ca. 0,49 €/Anruf), Placetel AI (69 €/24 Mon. bzw. 79 € monatlich, 750 Min.), fonio Solo (ca. 99–119 €, 1.000 Min., Setup-Paket optional). Preise vor Abschluss direkt beim Anbieter bestätigen lassen.
+  - Pflicht: Hinweis zu Gesprächsbeginn, dass eine KI spricht (EU AI Act Art. 50, seit 08/2026), AVV mit dem Anbieter, Server in der EU, Datenschutzerklärung um Abschnitt „Telefonannahme durch KI-Assistenten“ ergänzen.
+  - Kurze Laufzeit wählen (monatlich kündbar), Testphase nutzen, Kündigungs- und Überziehungsregeln schriftlich.
+  - Kein Chat-Widget auf der Website (externe Ressource, widerspricht CSP/DSGVO-Regeln); dort übernimmt das Formular die strukturierte Aufnahme.
 - [ ] Datenschutz: AVV netcup prüfen, Ziffer 7 an Versandweg anpassen, Stand-Datum.
 - [ ] Optional: Google-Unternehmensprofil (Servicegebiet ohne Adresse möglich).
