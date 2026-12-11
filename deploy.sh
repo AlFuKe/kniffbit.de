@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deployment Reparatur-Website → netcup Webhosting (Plesk, chroot-SSH)
+# Deployment Kniffbit-Website → netcup Webhosting (Plesk, chroot-SSH)
 # Vorlage: deploy.sh der F.C-Website, angepasst (Schutz der anderen Seiten im Paket, Testmodus).
 #
 #   ./deploy.sh --setup   Einmalig: Bare-Repo und Ordner auf dem Server anlegen, Git-Remote eintragen
