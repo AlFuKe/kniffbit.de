@@ -231,6 +231,7 @@ mark.todo { background: var(--todo); color: var(--ink); padding: 0 .25em; border
 .contact-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .9rem; }
 .contact-list li { display: flex; gap: .75rem; align-items: flex-start; }
 .contact-list svg { width: 22px; height: 22px; flex: none; margin-top: .2rem; fill: none; stroke: var(--link); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.booking { margin-top: 1.75rem; display: grid; gap: .5rem; justify-items: start; }
 .contact-list a { font-weight: 700; font-size: 1.1rem; overflow-wrap: anywhere; }
 
 .form { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; display: grid; gap: 1rem; }

@@ -49,6 +49,8 @@ deploy.sh               Deploy-Skript (Git Bash)
 
 **Betriebsdaten** (Name, Domain, Telefon, E-Mail, Einzugsgebiet) stehen zentral in `SITE` in `tools/build.py` und werden über `{{site_name}}`, `{{phone}}`, `{{phone_href}}`, `{{email}}`, `{{area}}`, `{{base_url}}` überall eingesetzt (auch in Partials und Seiten). Platzhalter dort erkennt `python tools/build.py --live-check`. Navigation: `NAV` in build.py.
 
+**Terminwunsch und Online-Buchung:** Das Formular fragt Zeitfenster (`zeitfenster`, Werte = `SLOTS` im Handler) und Wunschtag ab; Termine werden persönlich bestätigt. Online-Buchung über **Microsoft Bookings** (eigener M365-Zugang für Kniffbit, nicht der F.C-Tenant) ist vorbereitet: `SITE["bookings_url"]` in build.py eintragen, dann erscheinen Button (Kontaktbereich) und Datenschutz-Abschnitt 7a. Bedingte Blöcke in Seiten/Partials: `<!-- if: bookings --> … <!-- endif -->`. Bookings nur **verlinken** (neues Fenster), nie per iframe einbetten (CSP, Cookies). Empfohlene Bookings-Einstellungen: Pflichtfragen (Problem, Gerät, Ort), Mindestvorlauf 24 h, nur feste Zeitfenster, 2 h Dauer + 30 min Puffer. Erst einschalten, wenn klar ist, dass Anfragen kommen.
+
 **Strukturierte Daten:** Startseite als `LocalBusiness` mit Einzugsgebiet (GeoCircle um Kempten + Orte). Bewusst ohne Straße, Öffnungszeiten und Preise, bis diese feststehen; dann in `render_jsonld` ergänzen.
 
 ## Workflow

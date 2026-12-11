@@ -11,6 +11,13 @@
 
 declare(strict_types=1);
 
+const SLOTS = [
+    'werktag-abend'      => 'Werktags abends',
+    'samstag-vormittag'  => 'Samstag vormittags',
+    'samstag-nachmittag' => 'Samstag nachmittags',
+    'werktag-tag'        => 'Werktags tagsüber',
+];
+
 const TOPICS = [
     'allgemein' => 'Etwas anderes',
     'netzwerk'  => 'WLAN und Netzwerk',
@@ -237,6 +244,8 @@ $phone    = line('telefon', 50);
 $place    = line('ort', 80);
 $topicKey = line('thema', 50);
 $message  = text('nachricht', 5000);
+$slot     = SLOTS[line('zeitfenster', 30)] ?? 'egal, bald';
+$wishDay  = line('wunschtag', 80);
 $consent  = line('datenschutz', 5) === '1';
 
 $emailValid = $email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
@@ -268,6 +277,7 @@ $lines = [
     'Telefon:   ' . ($phone !== '' ? $phone : '–'),
     'E-Mail:    ' . ($email !== '' ? $email : '–'),
     'Ort:       ' . ($place !== '' ? $place : '–'),
+    'Wunsch:    ' . $slot . ($wishDay !== '' ? ', ' . $wishDay : ''),
     'Zeitpunkt: ' . date('d.m.Y H:i'),
     '',
     'Was funktioniert nicht:',

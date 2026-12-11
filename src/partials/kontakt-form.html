@@ -38,6 +38,23 @@
       <input type="text" id="ort" name="ort" maxlength="80" autocomplete="address-level2">
     </div>
   </div>
+  <div class="form-row">
+    <div class="field">
+      <label for="zeitfenster">Wann passt es Ihnen? <span class="opt">(optional)</span></label>
+      <select id="zeitfenster" name="zeitfenster" aria-describedby="hinweis-termin">
+        <option value="">Egal, Hauptsache bald</option>
+        <option value="werktag-abend">Werktags abends</option>
+        <option value="samstag-vormittag">Samstag vormittags</option>
+        <option value="samstag-nachmittag">Samstag nachmittags</option>
+        <option value="werktag-tag">Werktags tagsüber</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="wunschtag">Wunschtag <span class="opt">(optional)</span></label>
+      <input type="text" id="wunschtag" name="wunschtag" maxlength="80" placeholder="z. B. Dienstag oder ab 20.12.">
+    </div>
+  </div>
+  <p class="form-hint" id="hinweis-termin">Ich bestätige Ihnen den Termin persönlich, bevor ich komme.</p>
   <div class="field">
     <label for="nachricht">Was funktioniert nicht?</label>
     <textarea id="nachricht" name="nachricht" required maxlength="5000" rows="5" aria-describedby="hinweis-nachricht"></textarea>

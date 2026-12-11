@@ -57,6 +57,9 @@ SITE = {
     "geo": {"lat": 47.7267, "lon": 10.3139, "radius_m": 15000},
     "places": ["Kempten (Allgäu)", "Waltenhofen", "Sulzberg", "Durach", "Wiggensbach",
                "Buchenberg", "Altusried", "Dietmannsried", "Lauben", "Betzigau", "Haldenwang"],
+    # Online-Terminbuchung (Microsoft Bookings, eigener M365-Zugang für Kniffbit). Leer = Button und
+    # Datenschutz-Abschnitt ausgeblendet (Blöcke <!-- if: bookings --> … <!-- endif -->).
+    "bookings_url": "",
 }
 SITE_PLACEHOLDER_MARKERS = ("PLATZHALTER", "example.com", "0000000", "test.fusz-consulting.de")
 SITE_NAME_IS_WORKING_TITLE = True   # auf False setzen nach DPMA-Recherche und Domain-Registrierung
@@ -154,6 +157,19 @@ def include_partials(text: str, depth: int = 0) -> str:
     return re.sub(r"<!--\s*include:\s*([\w-]+)\s*-->", repl, text)
 
 
+def apply_conditions(text: str) -> str:
+    """Bedingte Blöcke: <!-- if: bookings --> … <!-- endif --> nur, wenn SITE["bookings_url"] gesetzt ist."""
+    flags = {"bookings": bool(SITE["bookings_url"])}
+
+    def repl(m: re.Match) -> str:
+        name = m.group(1)
+        if name not in flags:
+            sys.exit(f"Unbekannte Bedingung: {name}")
+        return m.group(2) if flags[name] else ""
+
+    return re.sub(r"<!--\s*if:\s*(\w+)\s*-->(.*?)<!--\s*endif\s*-->", repl, text, flags=re.S)
+
+
 def site_tokens() -> dict[str, str]:
     return {
         "{{site_name}}": html.escape(SITE["name"]),
@@ -163,6 +179,7 @@ def site_tokens() -> dict[str, str]:
         "{{area}}": html.escape(SITE["area"]),
         "{{base_url}}": BASE_URL,
         "{{base_path}}": BASE_PATH,
+        "{{bookings_url}}": html.escape(SITE["bookings_url"]),
     }
 
 
@@ -264,6 +281,8 @@ def build() -> dict[str, str]:
         }
         doc = include_partials(layout)
         for k, v in replacements.items():
+            if k == "{{content}}":
+                v = apply_conditions(v)
             doc = doc.replace(k, v)
         for k, v in tokens.items():  # zweiter Durchgang: seitenweite Werte, auch in Seiteninhalt und Partials
             doc = doc.replace(k, v)
